@@ -1,38 +1,33 @@
 export const services = [
     {
-        service: "Construcción de Viviendas",
-        description: "Nos encargamos de todo el proceso, desde la planificación hasta la entrega final.",
-        features: ["Proyectos llave en mano", "Dirección y ejecución", "Dirección y ejecución"],
-        measure: "320/m²",
-
+        service: "Ampliaciones y Construcción en Seco",
+        description: "Sumá metros a tu casa sin obra húmeda ni tiempos de secado.",
+        features: ["Aislación térmica y acústica incluida", "Terminación lista para pintar", "Materiales de primera calidad"],
+        measure: "Mano de obra y materiales estándar",
     },
     {
-        service: "Ampliaciones",
-        description: "Integramos nuevas áreas respetando la estructura existente.",
-        features: ["Nuevos ambientes", "Plantas superiores", "Quinchos y galerías",],
-        measure: "320/m²",
-
+        service: "Refacción de Baños y Cocinas",
+        description: "Renovamos tu espacio completo, de las instalaciones a la terminación final.",
+        features: ["Cañerías e instalaciones nuevas", "Revestimientos cerámicos o porcelanato", "Presupuesto cerrado, sin sorpresas",],
+        measure: "Mano de obra y materiales estándar",
     },
     {
-        service: "Remodelaciones",
-        description: "Renovamos ambientes para hacerlos más funcionales y estéticos.",
-        features: ["Cocinas y baños", "Renovaciones integrales", "Interiores y exteriores",],
-        measure: "320/m²",
-
+        service: "Pintura Profesional",
+        description: "Preparamos bien la superficie para que el resultado dure en el tiempo.",
+        features: ["Tratamiento de humedad incluido", "Interior y exterior", "Pinturas de primera línea",],
+        measure: "Mano de obra y materiales estándar",
     },
     {
-        service: "Obras Comerciales",
-        description: "Espacios diseñados para que tu negocio funcione.",
-        features: ["Locales comerciales", "Oficinas", "Adaptaciones profesionales",],
-        measure: "320/m²",
-
+        service: "Colocación de Pisos y Revestimientos",
+        description: "Nivelamos antes de colocar, para que no queden desniveles ni fallas.",
+        features: ["Cerámicos y porcelanato", "Zócalos y guardas incluidos", "Terminación prolija y precisa",],
+        measure: "Mano de obra y materiales estándar",
     }
     ,
     {
-        service: "Reparaciones",
-        description: "Soluciones rápidas para problemas urgentes.",
-        features: ["Humedad y filtraciones", "Techos", "Arreglos generales",],
-        measure: "320/m²",
-
+        service: "Carpintería y Aberturas",
+        description: "Fabricamos e instalamos a medida exacta de tu espacio.",
+        features: ["Aluminio o PVC", "Puertas y placares a medida", "Ajuste milimétrico en obra",],
+        measure: "Mano de obra y materiales estándar",
     },
 ]
