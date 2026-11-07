@@ -12,9 +12,9 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/vercel": "^10.0.7",
+    "@astrojs/vercel": "^11.0.18",
     "@tailwindcss/vite": "^4.1.18",
-    "astro": "^6.3.8",
+    "astro": "^7.4.5",
     "resend": "^6.9.2",
     "tailwindcss": "^4.1.18"
   }
