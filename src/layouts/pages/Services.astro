@@ -1,170 +1,63 @@
 ---
-import IconArrowL from "../../../public/assets/icon/IconArrowL.astro";
-import IconArrowR from "../../../public/assets/icon/IconArrowR.astro";
-import CardService from "../../components/CardService.astro";
-import PillSection from "../../components/PillSection.astro";
-import Animado from "./Animado.astro";
-import TitleSection from "../../components/TitleSection.astro";
+import AudienceTabs from "../pages/Audiencetabs.astro";
+import ServiceItem from "../pages/ServiceItem.astro";
+import { audiences } from "../pages/Services";
+import Animado  from "./Animado.astro";
+import PillSection  from "../../components/PillSection.astro";
 ---
 
 <section
   id="servicios"
-  class="w-full rounded-4xl relative bg-[url(../assets/img/ServiceImage.jpg)] bg-center bg-cover min-h-250"
+  class="xl:w-306 xl:flex-row w-3xl h-max xl:py-22 lg:py-18 py-12 gap-6 max-w-full px-3"
 >
-  <div class="absolute inset-0 rounded-4xl bg-[#000921]/40"></div>
+  <Animado tipo="subir" delay={0} class="w-full">
+    <PillSection name="SOLUCIONES TÉCNICAS" />
+  </Animado>
 
-  <div
-    class="relative z-10 flex justify-center items-center py-16 px-4 md:px-8 xl:px-16"
+  <header
+    class="mt-5 mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
   >
-    <div class="w-full max-w-306">
-      <div class="flex flex-col gap-6 w-full overflow-hidden">
-        <header class="w-full">
-          <Animado tipo="subir" delay={0}>
-            <PillSection name="QUE OFRECEMOS" />
-          </Animado>
-
-          <Animado tipo="subir" delay={100}>
-            <TitleSection
-              class="text-white mb-4 md:mb-8"
-              text="Soluciones Constructivas a Medida"
-            />
-          </Animado>
-
-          <div
-            class="flex flex-col md:flex-row w-full md:w-full justify-between md:items-center gap-4 md:mb-12 mb-10 items-center"
-          >
-            <Animado tipo="subir" delay={200}>
-              <h2
-                class="text-white text-xl font-bold mb-6 md:mb-0 md:max-w-full"
-              >
-                Cada servicio es ejecutado por profesionales especializados,
-                garantizando calidad, seguridad y cumplimiento de plazos.
-              </h2>
-            </Animado>
-
-            <Animado tipo="zoom" delay={300}>
-              <div class="flex gap-4">
-                <button
-                  id="prevBtn"
-                  class="size-12 bg-white rounded-full flex justify-center items-center cursor-pointer hover:bg-gray-100 transition-colors"
-                >
-                  <IconArrowL />
-                </button>
-                <button
-                  id="nextBtn"
-                  class="size-12 bg-white rounded-full flex justify-center items-center cursor-pointer hover:bg-gray-100 transition-colors"
-                >
-                  <IconArrowR />
-                </button>
-              </div>
-            </Animado>
-          </div>
-
-          <footer class="w-full overflow-hidden">
-            <div
-              id="carousel-container"
-              class="flex gap-4 md:gap-8 transition-transform duration-500 ease-in-out w-full md:justify-normal justify-center"
-            >
-              <CardService />
-            </div>
-          </footer>
-        </header>
-      </div>
+    <div>
+      <h2 class="max-w-2xl text-7xl font-bold leading-tight text-primary-blue">
+        Soluciones a medida para tu Hogar
+      </h2>
+      <p
+        class="mt-4 max-w-2xl text-xl font-semibold leading-relaxed text-ink-soft"
+      >
+        Cada servicio lo ejecuta personal especializado, con materiales de
+        calidad y atención al detalle en cada etapa.
+      </p>
     </div>
-  </div>
+    <AudienceTabs tabs={audiences.map(({ id, label }) => ({ id, label }))} />
+  </header>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      let currentIndex = 0;
-      let autoplayInterval: number | undefined;
-
-      const section = document.getElementById(
-        "servicios",
-      ) as HTMLElement | null;
-      const container = document.getElementById(
-        "carousel-container",
-      ) as HTMLElement | null;
-      const prevBtn = document.getElementById(
-        "prevBtn",
-      ) as HTMLButtonElement | null;
-      const nextBtn = document.getElementById(
-        "nextBtn",
-      ) as HTMLButtonElement | null;
-
-      if (!section || !container || !prevBtn || !nextBtn) return;
-
-      const cards = Array.from(container.children) as HTMLElement[];
-      const totalCards = cards.length;
-
-      // Calcula el ancho real de la card + gap dinámicamente
-      function getCardWidth() {
-        const card = cards[0];
-        if (!card) return 0;
-        const gap = window.innerWidth < 768 ? 16 : 32;
-        return card.offsetWidth + gap;
-      }
-
-      function updateCarousel() {
-        if (!container) return;
-        const offset = -(currentIndex * getCardWidth());
-        container.style.transform = `translateX(${offset}px)`;
-      }
-
-      function nextSlide() {
-        currentIndex = (currentIndex + 1) % totalCards;
-        updateCarousel();
-      }
-
-      function prevSlide() {
-        currentIndex = (currentIndex - 1 + totalCards) % totalCards;
-        updateCarousel();
-      }
-
-      function startAutoplay() {
-        if (autoplayInterval !== undefined) return;
-        autoplayInterval = window.setInterval(nextSlide, 3000);
-      }
-
-      function stopAutoplay() {
-        if (autoplayInterval !== undefined) {
-          window.clearInterval(autoplayInterval);
-          autoplayInterval = undefined;
-        }
-      }
-
-      // Recalcula al cambiar tamaño de ventana
-      window.addEventListener("resize", updateCarousel);
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) startAutoplay();
-            else stopAutoplay();
-          });
-        },
-        { threshold: 0.7 },
-      );
-
-      observer.observe(section);
-
-      prevBtn.addEventListener("click", () => {
-        stopAutoplay();
-        prevSlide();
-        startAutoplay();
-      });
-      nextBtn.addEventListener("click", () => {
-        stopAutoplay();
-        nextSlide();
-        startAutoplay();
-      });
-
-      container.addEventListener("mouseenter", stopAutoplay);
-      container.addEventListener("mouseleave", () => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) startAutoplay();
-      });
-
-      updateCarousel();
-    });
-  </script>
+  {
+    audiences.map((audience, i) => (
+      <div
+        role="tabpanel"
+        id={`panel-${audience.id}`}
+        aria-labelledby={`tab-${audience.id}`}
+        data-panel={audience.id}
+        hidden={i !== 0}
+      >
+        {audience.services.map((service, idx) => (
+          <ServiceItem index={idx} {...service} />
+        ))}
+      </div>
+    ))
+  }
 </section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-tab]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+    });
+  });
+</script>
+
+

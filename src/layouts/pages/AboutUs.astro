@@ -9,21 +9,17 @@ import TitleSection from "../../components/TitleSection.astro";
 ---
 
 <section
-  id="sobre-nosotros"
-  class="xl:w-306 xl:flex-row w-3xl flex h-max justify-between xl:py-36 lg:py-18 py-12 flex-col gap-6 max-w-full px-3"
+  class="xl:w-306 xl:flex-row w-3xl flex h-max justify-between flex-col gap-6 max-w-full px-3"
 >
   <!-- Columna izquierda - Todo junto -->
-  <Animado tipo="subir" delay={0} class="">
-    <div class="flex flex-col justify-start">
+  <Animado tipo="subir" delay={0} class="flex flex-col justify-end">
       <PillSection name="SOBRE NOSOTROS" />
       <TitleSection
-        class="xl:w-[14ch]"
+        class="xl:w-135 w-full "
         text=" Nuestro Compromiso va mas allá de cumplir un plano"
       />
-    </div>
   </Animado>
-  <Animado tipo="subir" delay={100} class="" />
-  <!-- Columna derecha -->
+
   <div class="w-full flex flex-col">
     <Animado tipo="subir" delay={100}>
       <div>

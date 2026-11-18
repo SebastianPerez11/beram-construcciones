@@ -6,13 +6,18 @@
 }
 
 .bg-primary-blue {
-  background: #2C3E50;
+  background-color: #2C3E50;
 }
 
 .text-primary-blue {
   color: #2C3E50;
 }
 
+.aria-selected\:bg-primary-blue {
+    &[aria-selected="true"] {
+         background-color: #2C3E50; 
+    }
+}
 /* ------------------------------
    Fuente local Lato (completa)
    Carpeta: /fonts/Lato/
