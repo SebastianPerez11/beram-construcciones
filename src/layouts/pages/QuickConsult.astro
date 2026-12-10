@@ -5,6 +5,7 @@ import PillSection from "../../components/PillSection.astro";
 import Animado from "./Animado.astro";
 import IconArrowRightFilled from "../../../public/assets/icon/IconArrowRightFilled.astro";
 import TitleSection from "../../components/TitleSection.astro";
+import ArrowDown from "../../../public/assets/icon/ArrowDown.astro";
 ---
 
 <section
@@ -113,28 +114,30 @@ import TitleSection from "../../components/TitleSection.astro";
                     />
                   </label>
 
-                     <label for="servicio" class="text-lg font-bold flex flex-col gap-3">  
-                       Elige un servicio *
-                    <select
-                        id="servicio"
-                        name="servicio"
-                        class="bg-[#efeeee] py-1 px-4 appearance-none rounded-xl h-12.5 w-full text-[#807f7f] text-lg font-medium"
-                        required
-                    >
-                        <option value="" disabled selected
-                            >Seleccioná una opción</option
-                        >
-                        <option value="Construcción de Viviendas"
-                            >Construcción de Viviendas</option
-                        >
-                        <option value="Ampliaciones">Ampliaciones</option>
-                        <option value="Remodelaciones">Remodelaciones</option>
-                        <option value="Obras Comerciales"
-                            >Obras Comerciales</option
-                        >
-                        <option value="Reparaciones">Reparaciones</option>
-                        </select>
-                     </label>
+             
+                     <label for="servicio" class="text-lg font-bold flex flex-col gap-3">
+    Elige un servicio *
+    <div class="relative w-full">
+        <select
+            id="servicio"
+            name="servicio"
+            class="bg-[#efeeee] py-1 pl-4 pr-12 appearance-none rounded-xl h-12.5 w-full text-[#807f7f] text-lg font-medium"
+            required
+        >
+            <option value="" disabled selected>Seleccioná una opción</option>
+            <option value="Construcción de Viviendas">Construcción de Viviendas</option>
+            <option value="Ampliaciones">Ampliaciones</option>
+            <option value="Remodelaciones">Remodelaciones</option>
+            <option value="Obras Comerciales">Obras Comerciales</option>
+            <option value="Reparaciones">Reparaciones</option>
+        </select>
+
+        <ArrowDown
+            class="w-6 h-auto absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[#000000]"
+
+        />
+    </div>
+</label>
 
                       <label for="mensaje" class="text-lg font-bold flex flex-col gap-3 w-full col-span-2">  
                        ¿Qué te gustaría hacer? *

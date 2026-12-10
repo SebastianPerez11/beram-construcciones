@@ -1,41 +1,37 @@
 ---
 import LogoBeramFull from "../../../public/assets/icon/LogoBeramFull.astro";
-import TitleSection from "../../components/TitleSection.astro";
+import ButtonPrimary from "../../components/ButtonPrimary.astro";
+import LinkNav from "../../components/LinkNav.astro";
 import Animado from "./Animado.astro";
 ---
 
-<section
-    class="w-full flex justify-center h-max rounded-tr-4xl rounded-tl-4xl bg-[url(../assets/img/FooterImage.jpg)] relative bg-cover bg-center items-center xl:px-18 lg:px-6"
->
+<section class="w-full flex justify-center h-max rounded-tr-4xl rounded-tl-4xl bg-[url(../assets/img/FooterImage.jpg)] relative bg-cover bg-center items-center xl:px-18 lg:px-6">
     <!-- Overlay oscuro -->
-    <div class="absolute inset-0 bg-black/60 rounded-tr-4xl rounded-tl-4xl">
-    </div>
+    <div class="absolute inset-0 bg-black/60 rounded-tr-4xl rounded-tl-4xl"></div>
     <div class="w-full h-full py-20 flex flex-col justify-center items-center">
         <Animado tipo="bajar" delay={0}>
-            <header class="xl:mb-18 mb-12">
-                <TitleSection
-                    class="text-white text-center mb-6 xl:w-[20ch]"
-                    text="Solidez, diseño y calidad en cada obra"
-                />
-                <p
-                    class="text-center font-bold italic xl:text-2xl text-xl text-white"
-                >
+            <header class="xl:mb-18 mb-12 flex flex-col items-center">
+                <h1 class="text-white text-center mb-6 xl:w-[20ch] max-w-full xl:text-7xl xl:leading-20 md:text-6xl md:w-[28ch] font-bold leading-12 text-[42px]">
+                    Solidez, diseño y calidad en cada obra
+                </h1>
+                <p class="text-center font-bold italic xl:text-2xl text-xl text-white">
                     Ofrecemos soluciones integrales para proyectos residenciales
-                    y comerciales, <br /> combinando tecnología, eficiencia y una
-                    atención personalizada.
+                    y comerciales, <br /> combinando tecnología, eficiencia y
+                    una atención personalizada.
                 </p>
+                <ButtonPrimary
+                    href="#contacto"
+                    class="mt-8"
+                    text="Pedí tu Presupuesto"
+                />
             </header>
         </Animado>
 
         <Animado class="w-full flex justify-center" tipo="subir" delay={150}>
-            <footer
-                class="bg-white w-full h-max md:py-14 py-10 rounded-4xl xl:px-20 lg:px-6 px-3 grid grid-cols-12 lg:gap-10 gap-6 max-w-425 relative"
-            >
-                <div
-                    class="xl:col-span-6 lg:col-span-5 col-span-full flex justify-between"
-                >
+            <footer class="bg-white w-full h-max md:py-14 py-10 rounded-4xl xl:px-20 lg:px-6 px-3 grid grid-cols-12 lg:gap-10 gap-6 max-w-425 relative">
+                <div class="xl:col-span-6 lg:col-span-5 col-span-full flex justify-between">
                     <div class="text-[17px]">
-                        <LogoBeramFull />
+                        <LogoBeramFull class="w-38 h-auto" />
                         <p class="font-semibold xl:mb-6 mb-0 mt-6 text-black">
                             Nos especializamos en soluciones integrales de
                             construcción, ofreciendo proyectos personalizados,
@@ -45,28 +41,30 @@ import Animado from "./Animado.astro";
                     </div>
                 </div>
 
-                <div
-                    class="xl:col-span-6 lg:col-span-7 col-span-full flex justify-between w-full"
-                >
-                    <div
-                        class="flex flex-wrap lg:justify-center justify-start md:gap-12 gap-4 w-full"
-                    >
-                        <ul class="text-[17px] font-semibold">
-                            <li
-                                class="text-primary-blue font-bold text-xl mb-2"
-                            >
+                <div class="xl:col-span-6 lg:col-span-7 col-span-full flex justify-between w-full">
+                    <div class="flex flex-wrap lg:justify-center justify-start md:gap-12 gap-4 w-full">
+                        <ul class="text-[16.5px] font-semibold">
+                            <li class="text-primary-blue font-bold text-xl mb-4">
                                 Secciones
                             </li>
-                            <li class="mb-2">Inicio</li>
-                            <li class="mb-2">Servicios</li>
-                            <li class="mb-2">Proyectos</li>
-                            <li class="mb-2">Nosotros</li>
-                            <li class="mb-2">Contacto</li>
+
+                            <li class="flex flex-col gap-2">
+                                <LinkNav href="#inicio" text="Inicio" />
+                                <LinkNav href="#servicios" text="Servicios" />
+                                <LinkNav
+                                    href="#obras-realizadas"
+                                    text="Trabajos"
+                                />
+                                <LinkNav
+                                    href="#sobre-nosotros"
+                                    text="Nosotros"
+                                />
+                                <LinkNav href="#contacto" text="Contacto" />
+                            </li>
                         </ul>
+
                         <ul class="text-[17px] font-semibold">
-                            <li
-                                class="text-primary-blue font-bold text-xl mb-2"
-                            >
+                            <li class="text-primary-blue font-bold text-xl mb-4">
                                 Recursos
                             </li>
                             <li class="mb-2">Preguntas Frecuentes</li>
@@ -75,41 +73,48 @@ import Animado from "./Animado.astro";
                             <li class="mb-2">Trabaja con Nosotros</li>
                         </ul>
                         <ul class="text-[17px] font-semibold">
-                            <li
-                                class="text-primary-blue font-bold text-xl mb-2"
-                            >
+                            <li class="text-primary-blue font-bold text-xl mb-4">
                                 Contacto
                             </li>
+                            <li class="mb-2">beramconstrucciones@gmail.com</li>
                             <li class="mb-2">
-                                <span class="font-bold">
-                                </span>beramconstrucciones@gmail.com
+                                <a
+                                    href="https://wa.me/5491140297164?text=Buenos%20d%C3%ADas%2C%20me%20comunico%20desde%20su%20sitio%20web.%20Quisiera%20solicitar%20un%20presupuesto%20para%20un%20proyecto%20de%20construcci%C3%B3n.%20%C2%BFPodr%C3%ADan%20asesorarme%3F"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="font-semibold"
+                                >
+                                    +(011) 4029-7164
+                                </a>
                             </li>
                             <li class="mb-2">
-                                <span class="font-bold"> </span>+(011) 4029 7164
+                                <a
+                                    href="https://wa.me/5491159249503?text=Buenos%20d%C3%ADas%2C%20me%20comunico%20desde%20su%20sitio%20web.%20Quisiera%20solicitar%20un%20presupuesto%20para%20un%20proyecto%20de%20construcci%C3%B3n.%20%C2%BFPodr%C3%ADan%20asesorarme%3F"
+                                    class="font-semibold"
+                                >
+                                    {" "}
+                                    +(011) 5924-9503
+                                </a>
                             </li>
-                            <li class="mb-2">
-                                <span class="font-bold"></span>Zona norte y CABA
-                            </li>
+                            <li class="mb-2">CABA y Alrededores</li>
                         </ul>
                     </div>
                 </div>
 
-                <span
-                    class="w-full h-px bg-[#5D5D5D] inline-block col-span-full"
-                ></span>
+                <span class="w-full h-px bg-[#5D5D5D] inline-block col-span-full"></span>
 
-                <div
-                    class="flex justify-between w-full col-span-full md:flex-row flex-col items-center gap-4"
-                >
+                <div class="flex justify-between w-full col-span-full md:flex-row flex-col items-center gap-4">
                     <p class="font-semibold text-[#5D5D5D] text-lg text-center">
-                        <span class="text-primary-blue font-black"
-                            >© 2025 Beram Construcciones</span
-                        > - Todos los derechos reservados.
+                        <span class="text-primary-blue font-bold">
+                            © 2025 Beram Construcciones
+                        </span>{" "}
+                        - Todos los derechos reservados.
                     </p>
-                    <p class="font-semibold text-xl text-[#5D5D5D]">
-                        Desarrollador por <span
-                            class="text-primary-blue font-black">@binadevs</span
-                        >
+                    <p class="font-semibold text-lg text-[#5D5D5D]">
+                        Desarrollador por{" "}
+                        <span class="text-primary-blue font-bold">
+                            @binadevs
+                        </span>
                     </p>
                 </div>
             </footer>

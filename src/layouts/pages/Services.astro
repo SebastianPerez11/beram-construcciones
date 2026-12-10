@@ -2,50 +2,74 @@
 import AudienceTabs from "../pages/Audiencetabs.astro";
 import ServiceItem from "../pages/ServiceItem.astro";
 import { audiences } from "../pages/Services";
-import Animado  from "./Animado.astro";
-import PillSection  from "../../components/PillSection.astro";
+import Animado from "./Animado.astro";
+import PillSection from "../../components/PillSection.astro";
+import ButtonPrimary from "../../components/ButtonPrimary.astro";
+import Check from "../../../public/assets/icon/Check.astro";
+import TitleSection from "../../components/TitleSection.astro";
 ---
 
 <section
   id="servicios"
-  class="xl:w-306 xl:flex-row w-3xl h-max xl:py-22 lg:py-18 py-12 gap-6 max-w-full px-3"
+  class="xl:w-306 xl:flex-row w-3xl h-max 2xl:py-36 xl:py-22 lg:py-18 py-12 gap-6 max-w-full px-3"
 >
   <Animado tipo="subir" delay={0} class="w-full">
     <PillSection name="SOLUCIONES TÉCNICAS" />
   </Animado>
 
-  <header
-    class="mt-5 mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
-  >
-    <div>
-      <h2 class="max-w-2xl text-7xl font-bold leading-tight text-primary-blue">
-        Soluciones a medida para tu Hogar
-      </h2>
-      <p
-        class="mt-4 max-w-2xl text-xl font-semibold leading-relaxed text-ink-soft"
-      >
+  <header class="w-full mt-5 mb-8 flex flex-col items-start gap-6 ">
+    <TitleSection text="Soluciones a medida para tu Hogar" />
+    <div class="flex justify-between w-full">
+      <p class="max-w-2xl text-xl font-semibold leading-relaxed text-ink-soft">
         Cada servicio lo ejecuta personal especializado, con materiales de
         calidad y atención al detalle en cada etapa.
       </p>
+
+      <AudienceTabs tabs={audiences.map(({ id, label }) => ({ id, label }))} />
     </div>
-    <AudienceTabs tabs={audiences.map(({ id, label }) => ({ id, label }))} />
   </header>
 
-  {
-    audiences.map((audience, i) => (
+  <footer class="grid grid-cols-6 gap-10">
+    {audiences.map((audience, i) => (
       <div
         role="tabpanel"
         id={`panel-${audience.id}`}
         aria-labelledby={`tab-${audience.id}`}
         data-panel={audience.id}
         hidden={i !== 0}
+        class="w-full flex gap-12 flex-col col-span-3"
       >
         {audience.services.map((service, idx) => (
           <ServiceItem index={idx} {...service} />
         ))}
       </div>
-    ))
-  }
+    ))}
+    <aside class="col-span-3">
+      <PillSection name="OBRAS A MEDIDA" />
+      <img src="assets/img/AsideService.png" alt="" class="mb-3" />
+      <footer>
+        <h2 class="text-[28px] font-bold mb-2 text-primary-blue">
+          Contanos qué obra necesitás realizar.
+        </h2>
+        <p class="text-lg mb-3 font-bold">
+          Podemos ayudarte a llevarla adelante. Contanos qué necesitás, qué
+          tenés pensado hacer y evaluamos juntos la mejor manera de realizarlo.
+        </p>
+        <ul class="flex gap-3 flex-col text-lg mb-6">
+          <li class="flex items-center gap-1.5 font-semibold">
+            <Check /> Presupuestos a medida.
+          </li>
+          <li class="flex items-center gap-1.5 font-semibold">
+            <Check /> Evaluación de cada proyecto.
+          </li>
+          <li class="flex items-center gap-1.5 font-semibold">
+            <Check /> Trabajos adaptados a cada necesidad.
+          </li>
+        </ul>
+        <ButtonPrimary text="Contanos qué necesitás" />
+      </footer>
+    </aside>
+  </footer>
 </section>
 
 <script>
@@ -59,5 +83,3 @@ import PillSection  from "../../components/PillSection.astro";
     });
   });
 </script>
-
-
