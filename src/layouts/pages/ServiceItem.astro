@@ -12,8 +12,7 @@ const { index, title, description, features, note, whatsappMessage } = Astro.pro
 const number = String(index + 1).padStart(2, "0");
 ---
 
-<!-- <article class="w-full grid gap-5 py-8 md:grid-cols-[3rem_1fr_20rem] md:gap-6 lg:grid-cols-[3rem_1fr_22rem]"> -->
-<article class="flex gap-4">
+<article class="flex lg:flex-row flex-col lg:gap-4">
   <span class="mb-4 block text-[28px] font-semibold">{number}</span>
 
   <div class="flex flex-col gap-3 w-full">

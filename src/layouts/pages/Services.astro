@@ -17,9 +17,9 @@ import TitleSection from "../../components/TitleSection.astro";
     <PillSection name="SOLUCIONES TÉCNICAS" />
   </Animado>
 
-  <header class="w-full mt-5 mb-8 flex flex-col items-start gap-6 ">
+  <header class="w-full mt-5 mb-8 flex flex-col items-start gap-6">
     <TitleSection text="Soluciones a medida para tu Hogar" />
-    <div class="flex justify-between w-full">
+    <div class="flex justify-between w-full flex-col xl:flex-row gap-4">
       <p class="max-w-2xl text-xl font-semibold leading-relaxed text-ink-soft">
         Cada servicio lo ejecuta personal especializado, con materiales de
         calidad y atención al detalle en cada etapa.
@@ -29,7 +29,7 @@ import TitleSection from "../../components/TitleSection.astro";
     </div>
   </header>
 
-  <footer class="grid grid-cols-6 gap-10">
+<footer class="grid  xl:grid-cols-[1fr_1fr] lg:grid-cols-[1.5fr_1fr] grid-cols-1 gap-10">
     {audiences.map((audience, i) => (
       <div
         role="tabpanel"
@@ -37,16 +37,16 @@ import TitleSection from "../../components/TitleSection.astro";
         aria-labelledby={`tab-${audience.id}`}
         data-panel={audience.id}
         hidden={i !== 0}
-        class="w-full flex gap-12 flex-col col-span-3"
+        class="w-full flex gap-12 flex-col"
       >
         {audience.services.map((service, idx) => (
           <ServiceItem index={idx} {...service} />
         ))}
       </div>
     ))}
-    <aside class="col-span-3">
+    <aside class="w-full">
       <PillSection name="OBRAS A MEDIDA" />
-      <img src="assets/img/AsideService.png" alt="" class="mb-3" />
+      <img src="assets/img/AsideService.png" alt="Construcción Terminada" class="mb-3 w-full min-h-60 object-cover " />
       <footer>
         <h2 class="text-[28px] font-bold mb-2 text-primary-blue">
           Contanos qué obra necesitás realizar.
