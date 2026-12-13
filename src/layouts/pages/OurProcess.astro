@@ -1,0 +1,234 @@
+---
+import PillSection from "../../components/PillSection.astro";
+import TitleSection from "../../components/TitleSection.astro";
+import Animado from "./Animado.astro";
+
+const imagenes = [
+    { src: "/assets/img/process/Process1.jpeg", alt: "Estructura existente antes de la obra" },
+    { src: "/assets/img/process/Process2.jpeg", alt: "Avance de montaje de estructura y placas" },
+    { src: "/assets/img/process/Process3.jpeg", alt: "Instalación de cielorraso e iluminación" },
+    { src: "/assets/img/process/Process4.jpeg", alt: "Terminaciones interiores" },
+    { src: "/assets/img/process/Process5.jpeg", alt: "Vista general del proyecto" },
+    { src: "/assets/img/process/Process6.jpeg", alt: "Detalles finales de construcción" },
+];
+---
+
+<section
+    id="nuestro-proceso"
+    class="2xl:py-36 xl:py-22 lg:py-18 py-12 flex flex-col gap-6 sm:gap-10 xl:w-306 w-3xl px-3 max-w-full"
+>
+    <!-- ENCABEZADO -->
+    <div class="flex flex-col w-full">
+        <Animado tipo="subir" delay={0}>
+            <PillSection name="NUESTRO PROCESO" />
+        </Animado>
+
+        <Animado tipo="subir" delay={100}>
+            <TitleSection
+                class="mt-5 mb-5 xl:w-[19ch] md:w-[20ch]"
+                text="Así construimos tu proyecto, etapa por etapa"
+            />
+        </Animado>
+
+        <!-- INFORMACIÓN DEL PROYECTO -->
+        <div class="flex md:flex-row flex-col justify-between items-start gap-5">
+            <Animado tipo="subir" delay={200} class="w-full">
+                <div class="flex flex-col gap-2">
+                    <p class="font-extrabold text-2xl text-primary-blue mb-2">
+                        Obra Casa FOA - Hall de Entrada
+                    </p>
+
+                    <p class="font-extrabold md:text-xl text-lg text-[#5D5D5D]">
+                        Nuestro proceso: De la estructura al detalle final
+                    </p>
+
+                    <p class="font-semibold text-xl text-black max-w-4xl">
+                        Cada obra es una nueva oportunidad. Por eso, nuestro
+                        equipo de ingenieros y arquitectos supervisa cada etapa
+                        de obra, cuidando los planos sin dejar de lado la
+                        funcionalidad y las terminaciones.
+                    </p>
+                </div>
+            </Animado>
+
+            <Animado tipo="subir" delay={300} class="md:w-max w-full">
+                <span class="bg-[#303B45] text-white rounded-full px-5 py-2 text-xs font-bold whitespace-nowrap inline-flex">
+                    COMPLETADO
+                </span>
+            </Animado>
+        </div>
+    </div>
+
+    <!-- CARRUSEL (todas las pantallas) -->
+    <div class="flex flex-col gap-4" data-carrusel>
+        <div
+            data-carrusel-pista
+            class="-mx-3 px-3 flex gap-3 lg:gap-4 lg:cursor-grab lg:active:cursor-grabbing overflow-x-auto snap-x snap-mandatory scroll-px-3 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+            {
+                imagenes.map((img) => (
+                    <div class="img-overlay relative shrink-0 snap-start w-[85%] sm:w-[60%] lg:w-[38%] aspect-4/5 sm:aspect-4/3 lg:aspect-4/5 overflow-hidden rounded-2xl md:rounded-4xl">
+                        <img
+                            src={img.src}
+                            alt={img.alt}
+                            loading="lazy"
+                            draggable="false"
+                            class="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+                        />
+                    </div>
+                ))
+            }
+        </div>
+
+        <!-- FLECHAS (solo desktop) -->
+        <div class="hidden lg:flex justify-end gap-2">
+            <button
+                type="button"
+                data-carrusel-prev
+                aria-label="Imagen anterior"
+                class="flex items-center justify-center size-11 rounded-full border border-[#D5D5D5] text-[#303B45] transition-colors duration-300 hover:bg-[#303B45] hover:text-white disabled:opacity-30 disabled:pointer-events-none"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    class="size-4"
+                >
+                    <path
+                        d="M19 12H5m7 7-7-7 7-7"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </button>
+            <button
+                type="button"
+                data-carrusel-next
+                aria-label="Imagen siguiente"
+                class="flex items-center justify-center size-11 rounded-full border border-[#D5D5D5] text-[#303B45] transition-colors duration-300 hover:bg-[#303B45] hover:text-white disabled:opacity-30 disabled:pointer-events-none"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    class="size-4"
+                >
+                    <path
+                        d="M5 12h14m-7-7 7 7-7 7"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTÓN -->
+    <Animado tipo="subir" delay={400} class="xl:w-3/4 w-full">
+        <div class="flex justify-center">
+            <a
+                href="/proyectos"
+                class="group flex items-center gap-2 border border-[#D5D5D5] rounded-full pl-4 pr-1.5 py-1.5 text-xs font-bold text-[#303B45] transition-colors duration-300 hover:bg-[#303B45] hover:text-white"
+            >
+                Ver Más Información
+                <span class="flex items-center justify-center size-7 rounded-full bg-[#303B45] text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        class="size-3.5"
+                    >
+                        <path
+                            d="M5 12h14m-7-7 7 7-7 7"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </span>
+            </a>
+        </div>
+    </Animado>
+</section>
+
+<style>
+    .img-overlay::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgb(0 9 33 / 0.25);
+        pointer-events: none;
+    }
+</style>
+
+<script>
+    document.querySelectorAll<HTMLElement>("[data-carrusel]").forEach((root) => {
+        const pista = root.querySelector<HTMLElement>("[data-carrusel-pista]");
+        const prev = root.querySelector<HTMLButtonElement>("[data-carrusel-prev]");
+        const next = root.querySelector<HTMLButtonElement>("[data-carrusel-next]");
+        if (!pista || !prev || !next) return;
+
+        const paso = () => {
+            const slide = pista.firstElementChild as HTMLElement | null;
+            const gap = parseFloat(getComputedStyle(pista).columnGap) || 0;
+            return slide ? slide.offsetWidth + gap : pista.clientWidth;
+        };
+
+        const actualizar = () => {
+            prev.disabled = pista.scrollLeft <= 4;
+            next.disabled =
+                pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 4;
+        };
+
+        prev.addEventListener("click", () =>
+            pista.scrollBy({ left: -paso(), behavior: "smooth" }),
+        );
+        next.addEventListener("click", () =>
+            pista.scrollBy({ left: paso(), behavior: "smooth" }),
+        );
+        // Arrastrar con el mouse (en touch el navegador ya desliza solo)
+        let arrastrando = false;
+        let inicioX = 0;
+        let inicioScroll = 0;
+
+        pista.addEventListener("pointerdown", (e) => {
+            if (e.pointerType !== "mouse" || e.button !== 0) return;
+            arrastrando = true;
+            inicioX = e.clientX;
+            inicioScroll = pista.scrollLeft;
+            pista.style.scrollSnapType = "none";
+            pista.style.scrollBehavior = "auto";
+            pista.setPointerCapture(e.pointerId);
+        });
+
+        pista.addEventListener("pointermove", (e) => {
+            if (!arrastrando) return;
+            pista.scrollLeft = inicioScroll - (e.clientX - inicioX);
+        });
+
+        const soltar = (e: PointerEvent) => {
+            if (!arrastrando) return;
+            arrastrando = false;
+            if (pista.hasPointerCapture(e.pointerId)) {
+                pista.releasePointerCapture(e.pointerId);
+            }
+            const maximo = pista.scrollWidth - pista.clientWidth;
+            const indice = Math.round(pista.scrollLeft / paso());
+            const destino = Math.min(indice * paso(), maximo);
+            pista.style.scrollSnapType = "";
+            pista.scrollTo({ left: destino, behavior: "smooth" });
+        };
+
+        pista.addEventListener("pointerup", soltar);
+        pista.addEventListener("pointercancel", soltar);
+
+        pista.addEventListener("scroll", actualizar, { passive: true });
+        window.addEventListener("resize", actualizar);
+        actualizar();
+    });
+</script>
