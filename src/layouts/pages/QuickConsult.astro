@@ -5,6 +5,7 @@ import PillSection from "../../components/PillSection.astro";
 import Animado from "./Animado.astro";
 import IconArrowRightFilled from "../../../public/assets/icon/IconArrowRightFilled.astro";
 import TitleSection from "../../components/TitleSection.astro";
+import ArrowDown from "../../../public/assets/icon/ArrowDown.astro";
 ---
 
 <section
@@ -18,9 +19,10 @@ import TitleSection from "../../components/TitleSection.astro";
             </Animado>
 
             <Animado tipo="subir" delay={100}>
-                <h2 class="text-7xl font-bold leading-20 mb-6">
-                    Solicita tu Presupuesto sin Compromiso
-                </h2>
+                <TitleSection
+                    class="xl:w-135 w-full text-7xl font-bold leading-20 mb-6"
+                    text="Solicita tu Presupuesto sin Compromisos"
+                />
 
                 <h3 class="text-xl font-extrabold mb-7 text-primary-blue">
                     Estamos para ayudarte.
@@ -33,22 +35,25 @@ import TitleSection from "../../components/TitleSection.astro";
             <Animado tipo="zoom" class="flex grow" delay={250}>
                 <div class="flex flex-col justify-end grow gap-6">
                     <div class="flex items-center gap-3">
-                        <span
-                            class="bg-[#2C3E50] rounded-full size-12 shrink-0 flex justify-center items-center"
-                        >
+                        <span class="bg-[#2C3E50] rounded-full size-12 shrink-0 flex justify-center items-center">
                             <IconPhone />
                         </span>
-                        <span class="text-xl font-bold">+(011) 4029 7164</span>
+                        <span class="text-xl font-bold">+(011) 4029-7164</span>
                     </div>
                     <div class="flex items-center gap-3">
-                        <span
-                            class="bg-[#2C3E50] rounded-full size-12 shrink-0 flex justify-center items-center"
-                        >
+                        <span class="bg-[#2C3E50] rounded-full size-12 shrink-0 flex justify-center items-center">
+                            <IconPhone />
+                        </span>
+                        <span class="text-xl font-bold">+(011) 5924-9503</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span class="bg-[#2C3E50] rounded-full size-12 shrink-0 flex justify-center items-center">
                             <IconMail />
                         </span>
-                        <span class="text-xl font-bold"
-                            >beramconstrucciones@gmail.com</span
-                        >
+                        <span class="text-xl font-bold">
+                            beramconstrucciones@gmail.com
+                        </span>
                     </div>
                 </div>
             </Animado>
@@ -60,64 +65,107 @@ import TitleSection from "../../components/TitleSection.astro";
                     personalizado, rápido y sin complicaciones.
                 </h3>
 
-                <p
-                    class="text-xl font-extrabold mb-11 text-primary-blue italic"
-                >
+                <p class="text-xl font-extrabold mb-11 text-primary-blue italic">
                     ¡Queremos ayudarte a concretar tu proyecto con resultados
                     que superen tus expectativas!
                 </p>
             </Animado>
             <Animado tipo="derecha" delay={450}>
                 <form id="contactForm" class="grid grid-cols-2 gap-6.5 mb-11">
-                    <input
-                        id="nombre"
-                        name="nombre"
-                        class="bg-[#efeeee] py-1 px-8 rounded-full h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
-                        type="text"
-                        placeholder="Tú Nombre*"
-                        required
-                    />
-                    <input
-                        id="email"
-                        name="email"
-                        class="bg-[#efeeee] py-1 px-8 rounded-full h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
-                        type="email"
-                        placeholder="Email*"
-                        required
-                    />
-                    <input
-                        id="telefono"
-                        name="telefono"
-                        class="bg-[#efeeee] py-1 px-8 rounded-full h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f]"
-                        type="tel"
-                        placeholder="Numero de Teléfono*"
-                        required
-                    />
-                    <select
-                        id="servicio"
-                        name="servicio"
-                        class="bg-[#efeeee] py-1 px-8 appearance-none rounded-full h-12.5 w-full text-[#807f7f] text-lg font-medium"
-                        required
+                    <label
+                        for="nombre"
+                        class="text-lg font-bold flex flex-col gap-3"
                     >
-                        <option value="" disabled selected
-                            >Tipo de Servicio*</option
-                        >
-                        <option value="Construcción de Viviendas"
-                            >Construcción de Viviendas</option
-                        >
-                        <option value="Ampliaciones">Ampliaciones</option>
-                        <option value="Remodelaciones">Remodelaciones</option>
-                        <option value="Obras Comerciales"
-                            >Obras Comerciales</option
-                        >
-                        <option value="Reparaciones">Reparaciones</option>
-                    </select>
-                    <textarea
-                        id="mensaje"
-                        name="mensaje"
-                        placeholder="Mensaje Corto*"
-                        class="resize-none h-42 bg-[#efeeee] py-3 px-8 rounded-3xl w-full col-span-2 text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
-                        required></textarea>
+                        Tu nombre *
+                        <input
+                            id="nombre"
+                            name="nombre"
+                            class="bg-[#efeeee] py-1 px-4 rounded-xl h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
+                            type="text"
+                            placeholder="Nombre y apellido"
+                            required
+                        />
+                    </label>
+
+                    <label
+                        for="email"
+                        class="text-lg font-bold flex flex-col gap-3"
+                    >
+                        Tu correo electronico *
+                        <input
+                            id="email"
+                            name="email"
+                            class="bg-[#efeeee] py-1 px-4 rounded-xl h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
+                            type="email"
+                            placeholder="Correoelect@gmail.com*"
+                            required
+                        />
+                    </label>
+
+                    <label
+                        for="telefono"
+                        class="text-lg font-bold flex flex-col gap-3"
+                    >
+                        Tu WhatsApp *
+                        <input
+                            id="telefono"
+                            name="telefono"
+                            class="bg-[#efeeee] py-1 px-4 rounded-xl h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
+                            type="tel"
+                            placeholder="Código de área + número"
+                            required
+                        />
+                    </label>
+
+                    <label
+                        for="servicio"
+                        class="text-lg font-bold flex flex-col gap-3"
+                    >
+                        Elige un servicio *
+                        <div class="relative w-full">
+                            <select
+                                id="servicio"
+                                name="servicio"
+                                class="bg-[#efeeee] py-1 pl-4 pr-12 appearance-none rounded-xl h-12.5 w-full text-[#807f7f] text-lg font-medium"
+                                required
+                            >
+                                <option value="" disabled selected>
+                                    Seleccioná una opción
+                                </option>
+                                <option value="Construcción de Viviendas">
+                                    Construcción de Viviendas
+                                </option>
+                                <option value="Ampliaciones">
+                                    Ampliaciones
+                                </option>
+                                <option value="Remodelaciones">
+                                    Remodelaciones
+                                </option>
+                                <option value="Obras Comerciales">
+                                    Obras Comerciales
+                                </option>
+                                <option value="Reparaciones">
+                                    Reparaciones
+                                </option>
+                            </select>
+
+                            <ArrowDown class="w-6 h-auto absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[#000000]" />
+                        </div>
+                    </label>
+
+                    <label
+                        for="mensaje"
+                        class="text-lg font-bold flex flex-col gap-3 w-full col-span-2"
+                    >
+                        ¿Qué te gustaría hacer? *
+                        <textarea
+                            id="mensaje"
+                            name="mensaje"
+                            placeholder="Contanos qué necesitás renovar y cómo está el espacio hoy."
+                            class="resize-none h-42 bg-[#efeeee] py-3 px-4 rounded-xl w-full col-span-2 text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
+                            required=""
+                        ></textarea>
+                    </label>
                 </form>
             </Animado>
             <Animado tipo="derecha" delay={550}>
@@ -128,21 +176,18 @@ import TitleSection from "../../components/TitleSection.astro";
                         class="flex text-center w-max p-1 pl-4 outline-[0.8px] rounded-full text-lg font-bold items-center gap-3 bg-white cursor-pointer hover:bg-gray-50 transition-colors"
                     >
                         Enviar Consulta
-                        <span
-                            class="bg-[#2C3E50] flex justify-center items-center size-11 rounded-full"
-                        >
+                        <span class="bg-[#2C3E50] flex justify-center items-center size-11 rounded-full">
                             <IconArrowRightFilled />
                         </span>
                     </button>
                     <p class="text-right">
-                        <span class="font-extrabold text-lg text-primary-blue"
-                            >Campos obligatorios marcados con *</span
-                        >
+                        <span class="font-extrabold text-lg text-primary-blue">
+                            Campos obligatorios marcados con *
+                        </span>
                         <br />
-                        <span
-                            class="italic font-semibold text-lg text-[#5D5D5D]"
-                            >Tu consulta no genera molestia.</span
-                        >
+                        <span class="italic font-semibold text-lg text-[#5D5D5D]">
+                            Tu consulta no genera molestia.
+                        </span>
                     </p>
                 </footer>
             </Animado>
@@ -168,9 +213,7 @@ import TitleSection from "../../components/TitleSection.astro";
                         servicio personalizado, rápido y sin complicaciones.
                     </h3>
 
-                    <p
-                        class="text-lg font-extrabold mb-11 text-primary-blue italic"
-                    >
+                    <p class="text-lg font-extrabold mb-11 text-primary-blue italic">
                         ¡Queremos ayudarte a concretar tu proyecto con
                         resultados que superen tus expectativas!
                     </p>
@@ -179,69 +222,116 @@ import TitleSection from "../../components/TitleSection.astro";
         </div>
         <div class="w-full flex flex-col">
             <Animado tipo="derecha" delay={450}>
-                <form id="contactForm" class="flex flex-col gap-6.5 mb-11">
-                    <input
-                        id="nombre"
-                        name="nombre"
-                        class="bg-[#efeeee] py-1 px-8 rounded-full h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
-                        type="text"
-                        placeholder="Tú Nombre*"
-                        required
-                    />
-                    <input
-                        id="email"
-                        name="email"
-                        class="bg-[#efeeee] py-1 px-8 rounded-full h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
-                        type="email"
-                        placeholder="Email*"
-                        required
-                    />
-                    <input
-                        id="telefono"
-                        name="telefono"
-                        class="bg-[#efeeee] py-1 px-8 rounded-full h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f]"
-                        type="tel"
-                        placeholder="Numero de Teléfono*"
-                        required
-                    />
-                    <select
-                        id="servicio"
-                        name="servicio"
-                        class="bg-[#efeeee] py-1 px-8 appearance-none rounded-full h-12.5 w-full text-[#807f7f] text-lg font-medium"
-                        required
+                <form
+                    id="contactForm"
+                    class="grid grid-cols-1 sm:grid-cols-2 gap-6.5 mb-11 w-full"
+                >
+                    <label
+                        for="nombre"
+                        class="text-lg font-bold flex flex-col gap-3 w-full min-w-0 "
                     >
-                        <option value="" disabled selected
-                            >Tipo de Servicio*</option
-                        >
-                        <option value="Construcción de Viviendas"
-                            >Construcción de Viviendas</option
-                        >
-                        <option value="Ampliaciones">Ampliaciones</option>
-                        <option value="Remodelaciones">Remodelaciones</option>
-                        <option value="Obras Comerciales"
-                            >Obras Comerciales</option
-                        >
-                        <option value="Reparaciones">Reparaciones</option>
-                    </select>
-                    <textarea
-                        id="mensaje"
-                        name="mensaje"
-                        placeholder="Mensaje Corto*"
-                        class="resize-none h-42 bg-[#efeeee] py-3 px-8 rounded-3xl w-full col-span-2 text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
-                        required></textarea>
+                        Tu nombre *
+                        <input
+                            id="nombre"
+                            name="nombre"
+                            class="bg-[#efeeee] py-1 px-4 rounded-xl h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
+                            type="text"
+                            placeholder="Nombre y apellido"
+                            required
+                        />
+                    </label>
+
+                    <label
+                        for="email"
+                        class="text-lg font-bold flex flex-col gap-3 w-full min-w-0"
+                    >
+                        Tu correo electronico *
+                        <input
+                            id="email"
+                            name="email"
+                            class="bg-[#efeeee] py-1 px-4 rounded-xl h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
+                            type="email"
+                            placeholder="Correoelect@gmail.com*"
+                            required
+                        />
+                    </label>
+
+                    <label
+                        for="telefono"
+                        class="text-lg font-bold flex flex-col gap-3 w-full min-w-0"
+                    >
+                        Tu WhatsApp *
+                        <input
+                            id="telefono"
+                            name="telefono"
+                            class="bg-[#efeeee] py-1 px-4 rounded-xl h-12.5 w-full text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
+                            type="tel"
+                            placeholder="Código de área + número"
+                            required
+                        />
+                    </label>
+
+                    <label
+                        for="servicio"
+                        class="text-lg font-bold flex flex-col gap-3 w-full min-w-0"
+                    >
+                        Elige un servicio *
+                        <div class="relative w-full">
+                            <select
+                                id="servicio"
+                                name="servicio"
+                                class="bg-[#efeeee] py-1 pl-4 pr-12 appearance-none rounded-xl h-12.5 w-full text-[#807f7f] text-lg font-medium"
+                                required
+                            >
+                                <option value="" disabled selected>
+                                    Seleccioná una opción
+                                </option>
+                                <option value="Construcción de Viviendas">
+                                    Construcción de Viviendas
+                                </option>
+                                <option value="Ampliaciones">
+                                    Ampliaciones
+                                </option>
+                                <option value="Remodelaciones">
+                                    Remodelaciones
+                                </option>
+                                <option value="Obras Comerciales">
+                                    Obras Comerciales
+                                </option>
+                                <option value="Reparaciones">
+                                    Reparaciones
+                                </option>
+                            </select>
+
+                            <ArrowDown class="w-6 h-auto absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none stroke-[#000000]" />
+                        </div>
+                    </label>
+
+                    <label
+                        for="mensaje"
+                        class="text-lg font-bold flex flex-col gap-3 sm:col-span-2 w-full min-w-0"
+                    >
+                        ¿Qué te gustaría hacer? *
+                        <textarea
+                            id="mensaje"
+                            name="mensaje"
+                            placeholder="Contanos qué necesitás renovar y cómo está el espacio hoy."
+                            class="resize-none h-42 bg-[#efeeee] py-3 px-4 rounded-xl w-full col-span-2 text-lg text-[#807f7f] placeholder-[#807f7f] font-medium"
+                            required=""
+                        ></textarea>
+                    </label>
                 </form>
             </Animado>
             <Animado tipo="derecha" delay={550}>
                 <footer class="flex justify-between mb-10 flex-col gap-6">
                     <p class="">
-                        <span class="font-extrabold text-lg text-primary-blue"
-                            >Campos obligatorios marcados con *</span
-                        >
+                        <span class="font-extrabold text-lg text-primary-blue">
+                            Campos obligatorios marcados con *
+                        </span>
                         <br />
-                        <span
-                            class="italic font-semibold text-lg text-[#5D5D5D]"
-                            >Tu consulta no genera molestia.</span
-                        >
+                        <span class="italic font-semibold text-lg text-[#5D5D5D]">
+                            Tu consulta no genera molestia.
+                        </span>
                     </p>
                     <button
                         data-btn-enviar
@@ -249,9 +339,7 @@ import TitleSection from "../../components/TitleSection.astro";
                         class="flex text-center w-max p-1 pl-4 outline-[0.8px] rounded-full text-lg font-bold items-center gap-3 bg-white cursor-pointer hover:bg-gray-50 transition-colors"
                     >
                         Enviar Consulta
-                        <span
-                            class="bg-[#2C3E50] flex justify-center items-center size-11 rounded-full"
-                        >
+                        <span class="bg-[#2C3E50] flex justify-center items-center size-11 rounded-full">
                             <IconArrowRightFilled />
                         </span>
                     </button>
@@ -260,9 +348,7 @@ import TitleSection from "../../components/TitleSection.astro";
             <Animado tipo="zoom" class="flex grow" delay={250}>
                 <div class="flex flex-col justify-end grow gap-6">
                     <div>
-                        <h3
-                            class="text-xl font-extrabold mb-6 text-primary-blue"
-                        >
+                        <h3 class="text-xl font-extrabold mb-6 text-primary-blue">
                             Estamos para ayudarte.
                         </h3>
                         <p class="text-lg font-bold text-[#5D5D5D] text-pretty">
@@ -272,22 +358,28 @@ import TitleSection from "../../components/TitleSection.astro";
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <span
-                            class="bg-[#2C3E50] rounded-full size-11 shrink-0 flex justify-center items-center"
-                        >
-                            <IconPhone />
+                        <span class="bg-[#2C3E50] rounded-full sm:size-11 size-10 shrink-0 flex justify-center items-center">
+                            <IconPhone class="size-5"/>
                         </span>
                         <span class="text-lg font-bold">+(011) 4029 7164</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span
-                            class="bg-[#2C3E50] rounded-full size-11 shrink-0 flex justify-center items-center"
-                        >
-                            <IconMail />
+
+                     <div class="flex items-center gap-2">
+                        <span class="bg-[#2C3E50] rounded-full sm:size-11 size-10 shrink-0 flex justify-center items-center">
+                            <IconPhone class="size-5" />
                         </span>
-                        <span class="text-lg font-bold"
-                            >beramconstrucciones@gmail.com</span
-                        >
+                        <span class="text-lg font-bold">+(011) 5924-9503</span>
+                    </div>
+
+    
+
+                    <div class="flex items-center gap-2">
+                        <span class="bg-[#2C3E50] rounded-full sm:size-11 size-10 shrink-0 flex justify-center items-center">
+                            <IconMail class="size-6" />
+                        </span>
+                        <span class="sm:text-lg text-base font-bold">
+                            beramconstrucciones@gmail.com
+                        </span>
                     </div>
                 </div>
             </Animado>
@@ -295,11 +387,8 @@ import TitleSection from "../../components/TitleSection.astro";
     </div>
 
     <Animado class="w-full h-full rounded-4xl" tipo="subir" delay={0}>
-        <div
-            class="rounded-4xl w-full md:h-130 h-70 bg-[url(../assets/img/ContactSection.jpg)] bg-center bg-cover relative"
-        >
-            <div class="h-full w-full rounded-4xl absolute bg-[#000921]/40">
-            </div>
+        <div class="rounded-4xl w-full md:h-130 h-70 bg-[url(../assets/img/ContactSection.jpg)] bg-center bg-cover relative">
+            <div class="h-full w-full rounded-4xl absolute bg-[#000921]/40"></div>
         </div>
     </Animado>
 </section>

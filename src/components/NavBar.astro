@@ -1,61 +1,351 @@
 ---
 import LogoBeram from "../../public/assets/icon/LogoBeram.astro";
-import IconMenuHamburger from "../../public/assets/icon/IconMenuHamburger.astro";
+import LinkNav from "./LinkNav.astro";
 ---
 
+<!-- HEADER DESKTOP -->
+
 <header class="w-full xl:flex justify-center fixed top-6 px-16 z-20 hidden">
-  <nav
-    class="w-full h-20 max-w-475 flex justify-between items-center px-6 bg-white rounded-full shadow-lg"
-  >
+  <nav class="w-full h-20 max-w-475 flex justify-between items-center px-6 bg-white rounded-full shadow-lg">
     <div class="flex items-center gap-8">
-      <a href="#home"> <LogoBeram /></a>
+      <a href="#inicio">
+        <LogoBeram />
+      </a>
 
       <span class="w-[0.5px] h-10 bg-black"></span>
+
       <ul class="flex gap-8">
-        <li>
-          <a class="font-bold text-[16.5px]" href="#home">Inicio</a>
-        </li>
-        <li>
-          <a class="font-bold text-[16.5px]" href="#sobre-nosotros">Nosotros</a>
-        </li>
-        <li>
-          <a class="font-bold text-[16.5px]" href="#servicios">Servicios</a>
-        </li>
-        <li>
-          <a class="font-bold text-[16.5px]" href="#obras-realizadas"
-            >Trabajos</a
-          >
-        </li>
-        <li>
-          <a class="font-bold text-[16.5px]" href="#contacto">Contacto</a>
-        </li>
+        <LinkNav href="#inicio" text="Inicio" />
+        <LinkNav href="#servicios" text="Servicios" />
+        <LinkNav href="#obras-realizadas" text="Trabajos" />
+        <LinkNav href="#sobre-nosotros" text="Nosotros" />
+        <LinkNav href="#nuestro-proceso" text="Proceso" />
+        <LinkNav href="#contacto" text="Contacto" />
       </ul>
     </div>
 
     <ul class="flex items-center text-lg gap-7">
       <li class="text-lg font-semibold">
-        <span class="font-bold">Llámenos:</span> +54 11 4029-7164
+        <span class="font-bold">Contactanos:</span> +54 11 4029-7164
       </li>
 
       <a
         href="#contacto"
         class="bg-[#2C3E50] w-55 py-3 px-7 text-white text-center font-bold text-lg rounded-3xl"
-        >Cotizar Ahora</a
       >
+        Comenzar Proyecto
+      </a>
     </ul>
   </nav>
 </header>
 
-<header class="w-full xl:hidden flex justify-center fixed top-6 px-2 z-20">
-  <nav
-    class="w-full h-20 max-w-475 flex justify-between items-center px-6 bg-white rounded-full shadow-lg"
+<!-- HEADER MOBILE -->
+
+<header class="w-full xl:hidden fixed top-5 px-2 z-50">
+  <!-- NAVBAR -->
+
+  <nav class="relative z-20 w-full h-17 flex justify-between items-center px-5 bg-white rounded-full border border-gray-200">
+    <a href="#inicio" class="shrink-0">
+      <LogoBeram />
+    </a>
+
+    <!-- BOTÓN MENU -->
+
+    <button
+      id="menuToggle"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+      class="menuToggle flex items-center justify-center cursor-pointer"
+    >
+      <span class="menuIcon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </nav>
+
+  <!-- MENU DESPLEGABLE -->
+
+  <div
+    id="mobileMenu"
+    class="mobileMenu fixed inset-0 z-10 bg-white"
+    aria-hidden="true"
+    inert
   >
+    <div class="h-full min-h-dvh flex flex-col px-8 pt-32 pb-7">
+      <!-- NAVEGACIÓN -->
+
+      <ul class="flex flex-col gap-7 text-base font-medium">
+        <li>
+          <a href="#inicio" class="menuLink">
+            Inicio
+          </a>
+        </li>
+
+        <li>
+          <a href="#sobre-nosotros" class="menuLink">
+            Sobre Nosotros
+          </a>
+        </li>
+
+        <li>
+          <a href="#servicios" class="menuLink">
+            Servicios
+          </a>
+        </li>
+
+        <li>
+          <a href="#nuestro-equipo" class="menuLink">
+            Nuestro equipo
+          </a>
+        </li>
+
+        <li>
+          <a href="#contacto" class="menuLink">
+            Contacto
+          </a>
+        </li>
+      </ul>
+
+      <!-- CONTACTO INFERIOR -->
+
+      <div class="mt-auto flex flex-col items-center gap-5">
+        <p class="text-center text-sm">
+          <span class="font-medium">Contactanos:</span>
+
+          <a href="tel:+541140297164" class="text-gray-500">
+            +54(011) 4029 7164
+          </a>
+        </p>
+
+        <a
+          href="#contacto"
+          class="w-3/4 max-w-48 py-3 px-5 bg-[#2C3E50] text-white text-center font-bold text-sm rounded-full"
+        >
+          Cotizar Ahora
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- FUNCIONALIDAD MENU -->
+
+<script>
+  const menuToggle = document.querySelector<HTMLButtonElement>("#menuToggle");
+
+  const mobileMenu = document.querySelector<HTMLDivElement>("#mobileMenu");
+
+  const menuLinks = document.querySelectorAll<HTMLAnchorElement>(".menuLink");
+
+  if (menuToggle && mobileMenu) {
+    const toggleMenu = () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+
+      const newState = !isOpen;
+
+      menuToggle.setAttribute("aria-expanded", String(newState));
+
+      menuToggle.setAttribute(
+        "aria-label",
+        newState ? "Cerrar menú" : "Abrir menú",
+      );
+
+      mobileMenu.setAttribute("aria-hidden", String(!newState));
+
+      mobileMenu.inert = !newState;
+
+      mobileMenu.classList.toggle("is-open", newState);
+
+      document.body.style.overflow = newState ? "hidden" : "";
+    };
+
+    // Abrir / cerrar menú
+
+    menuToggle.addEventListener("click", toggleMenu);
+
+    // Cerrar al seleccionar una sección
+
+    menuLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        if (menuToggle.getAttribute("aria-expanded") === "true") {
+          toggleMenu();
+        }
+      });
+    });
+
+    // Cerrar con Escape
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        menuToggle.getAttribute("aria-expanded") === "true"
+      ) {
+        toggleMenu();
+        menuToggle.focus();
+      }
+    });
+  }
+</script>
+
+<!-- ESTILOS -->
+
+<style>
+  /* BOTÓN MENU */
+
+  .menuToggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #2c3e50;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  /* ICONO TRES PUNTOS */
+
+  .menuIcon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    position: relative;
+  }
+
+  .menuIcon span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: white;
+
+    transition:
+      transform 250ms ease,
+      opacity 200ms ease,
+      width 250ms ease;
+  }
+
+  /* TRANSFORMACIÓN A CRUZ */
+
+  .menuToggle[aria-expanded="true"] .menuIcon span {
+    position: absolute;
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+  }
+
+  .menuToggle[aria-expanded="true"] .menuIcon span:nth-child(1) {
+    transform: rotate(45deg);
+  }
+
+  .menuToggle[aria-expanded="true"] .menuIcon span:nth-child(2) {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  .menuToggle[aria-expanded="true"] .menuIcon span:nth-child(3) {
+    transform: rotate(-45deg);
+  }
+
+  /* ANIMACIÓN DEL MENU */
+
+  .mobileMenu {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+
+    transition:
+      opacity 300ms ease,
+      transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 300ms ease;
+  }
+
+  .mobileMenu.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* LINKS */
+
+  .menuLink {
+    display: inline-block;
+    transition: opacity 200ms ease;
+  }
+
+  .menuLink:hover {
+    opacity: 0.6;
+  }
+
+  /* ACCESIBILIDAD */
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobileMenu,
+    .menuIcon span,
+    .menuLink {
+      transition: none;
+    }
+  }
+</style>
+
+<!-- ---
+import LogoBeram from "../../public/assets/icon/LogoBeram.astro";
+import IconMenuHamburger from "../../public/assets/icon/IconMenuHamburger.astro";
+import LinkNav from "./LinkNav.astro";
+---
+
+<header class="w-full xl:flex justify-center fixed top-6 px-16 z-20 hidden">
+  <nav class="w-full h-20 max-w-475 flex justify-between items-center px-6 bg-white rounded-full shadow-lg">
+    <div class="flex items-center gap-8">
+      <a href="#inicio">
+        {" "}
+        <LogoBeram />
+      </a>
+
+      <span class="w-[0.5px] h-10 bg-black"></span>
+      <ul class="flex gap-8">
+        <LinkNav href="#inicio" text="Inicio" />
+        <LinkNav href="#servicios" text="Servicios" />
+        <LinkNav href="#obras-realizadas" text="Trabajos" />
+        <LinkNav href="#sobre-nosotros" text="Nosotros" />
+        <LinkNav href="#contacto" text="Contacto" />
+      </ul>
+    </div>
+
+    <ul class="flex items-center text-lg gap-7">
+      <li class="text-lg font-semibold">
+        <span class="font-bold">Contactanos:</span> +54 11 4029-7164
+      </li>
+
+      <a
+        href="#contacto"
+        class="bg-[#2C3E50] w-55 py-3 px-7 text-white text-center font-bold text-lg rounded-3xl"
+      >
+        Comenzar Proyecto
+      </a>
+    </ul>
+  </nav>
+</header>
+
+<!-- Menu Mobile -->
+
+<!-- <header class="w-full xl:hidden flex justify-center fixed top-6 px-2 z-20">
+  <nav class="w-full h-20 max-w-475 flex justify-between items-center px-6 bg-white rounded-full shadow-lg">
     <div class="w-full flex justify-between items-center gap-8">
-      <a href="#home"> <LogoBeram /></a>
+      <a href="#inicio">
+        {" "}
+        <LogoBeram />
+      </a>
 
       <ul class="flex items-center text-lg gap-7">
-       <IconMenuHamburger/>
+        <IconMenuHamburger />
       </ul>
     </div>
   </nav>
-</header>
+</header>  -->

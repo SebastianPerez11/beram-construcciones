@@ -1,0 +1,33 @@
+---
+import Animado from "./Animado.astro";
+import ButtonPrimary from "../../components/ButtonPrimary.astro";
+
+import type { Service } from "../../layouts/pages/Services";
+
+interface Props extends Service {
+  index: number;
+}
+
+const { index, title, description, features, note, whatsappMessage } = Astro.props;
+const number = String(index + 1).padStart(2, "0");
+---
+
+<article class="flex lg:flex-row flex-col lg:gap-4">
+  <span class="mb-4 block text-[28px] font-semibold">{number}</span>
+
+  <div class="flex flex-col gap-3 w-full">
+    <h3 class="text-[28px] font-bold leading-snug text-primary-blue">{title}</h3>
+    <p class="text-xl font-semibold text-ink-soft">{description}</p>
+
+    <ul class="font-semibold mt-1 list-disc space-y-1 pl-5 text-[18px] text-ink-soft marker:text-ink">
+      {features.map((f) => <li>{f}</li>)}
+    </ul>
+
+    <p class="text-[12px] font-extrabold uppercase tracking-wide text-ink text-primary-blue">{note}</p>
+    <Animado tipo="subir" delay={350} class="mt-3">
+      <ButtonPrimary text="Continuar por WhatsApp" />
+    </Animado>
+  </div>
+
+ 
+</article>

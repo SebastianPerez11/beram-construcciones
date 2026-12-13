@@ -1,0 +1,20 @@
+---
+
+interface Props {
+  text?: string;
+  href?:string;
+}
+
+---
+
+<a href={Astro.props.href}
+   class="relative inline-block py-0.5 text-black transition duration-300
+          hover:translate-x-1.5 hover:text-primary
+          focus-visible:translate-x-1.5 focus-visible:text-[#2b3a4f]
+          after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-[#2b3a4f]
+          after:origin-right after:scale-x-0 after:transition-transform after:duration-300
+          hover:after:origin-left hover:after:scale-x-100
+          focus-visible:after:origin-left focus-visible:after:scale-x-100
+          motion-reduce:transition-none w-max leading-6.5 font-semibold">
+  {Astro.props.text}
+</a>

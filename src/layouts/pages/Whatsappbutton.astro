@@ -1,0 +1,32 @@
+---
+interface Props {
+  message: string;
+  label?: string;
+  phone?: string;
+}
+
+const {
+  message,
+  label = "Continuar por WhatsApp",
+  phone = "5491100000000", // TODO: reemplazar por tu número (formato internacional, sin +)
+} = Astro.props;
+
+const href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group inline-flex items-center gap-3 rounded-full border border-ink/30 bg-white py-1 pl-5 pr-1 text-lg font-bold text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+>
+  <span>{label}</span>
+  <span
+    class="bg-primary-blue flex size-10 items-center justify-center rounded-full bg-ink text-white transition-transform group-hover:translate-x-0.5"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  </span>
+</a>
