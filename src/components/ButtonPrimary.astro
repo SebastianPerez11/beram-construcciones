@@ -3,14 +3,18 @@ import IconArrowRightFilled from "../../public/assets/icon/IconArrowRightFilled.
 interface Props {
   text: string;
   href?: string;
-  class?:string;
+  class?: string;
+  target?: string;
 }
 ---
 
 <a
   href={Astro.props.href}
-  class=`flex text-center gap-2 w-max p-1.5 pl-4 outline-[0.8px] rounded-full text-[17px] sm:text-lg font-bold items-center bg-white cursor-pointer ${Astro.props.class}`
-  >{Astro.props.text}<span class="bg-[#2C3E50] flex justify-center items-center sm:size-11 size-9 rounded-full">
-    <IconArrowRightFilled /></span
-  ></a
+  target={Astro.props.target}
+  class=`hover:translate-x-1.5 flex text-center gap-2 w-max p-1.5 pl-4 outline-[0.8px] outline-primary-blue rounded-full text-[17px] sm:text-lg font-bold items-center bg-white cursor-pointer hover:bg-primary-blue hover:text-white transition ${Astro.props.class}`
 >
+  {Astro.props.text}
+  <span class="bg-[#2C3E50] flex justify-center items-center sm:size-11 size-9 rounded-full">
+    <IconArrowRightFilled />
+  </span>
+</a>

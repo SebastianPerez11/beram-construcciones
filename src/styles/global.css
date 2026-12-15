@@ -9,15 +9,28 @@
   background-color: #2C3E50;
 }
 
+.hover\:bg-primary-blue:hover {
+  background-color: #2C3E50;
+}
+
 .text-primary-blue {
+  color: #2C3E50;
+} 
+
+.outline-primary-blue{
+  outline-color:#2C3E50 ;
+}
+
+.hover\:text-primary-blue:hover {
   color: #2C3E50;
 }
 
 .aria-selected\:bg-primary-blue {
-    &[aria-selected="true"] {
-         background-color: #2C3E50; 
-    }
+  &[aria-selected="true"] {
+    background-color: #2C3E50;
+  }
 }
+
 /* ------------------------------
    Fuente local Lato (completa)
    Carpeta: /fonts/Lato/
@@ -166,4 +179,3 @@
   font-style: italic;
   font-display: swap;
 }
-

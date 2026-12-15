@@ -15,7 +15,7 @@ const { tabs } = Astro.props;
         data-tab={tab.id}
         aria-controls={`panel-${tab.id}`}
         aria-selected={i === 0}
-        class="cursor-pointer rounded-full border border-line px-4 py-2.5 text-[17px] font-bold text-ink-soft transition-colors hover:border-ink aria-selected:border-ink aria-selected:bg-primary-blue aria-selected:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        class="hover:-translate-y-1 transition cursor-pointer rounded-full border border-line px-4 py-2.5 text-[17px] font-bold text-ink-soft hover:border-ink aria-selected:border-ink aria-selected:bg-primary-blue aria-selected:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         {tab.label}
       </button>

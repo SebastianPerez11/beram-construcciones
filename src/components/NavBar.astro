@@ -31,7 +31,7 @@ import LinkNav from "./LinkNav.astro";
 
       <a
         href="#contacto"
-        class="bg-[#2C3E50] w-55 py-3 px-7 text-white text-center font-bold text-lg rounded-3xl"
+        class="bg-[#2C3E50] w-55 py-3 px-7 text-white text-center font-bold text-lg rounded-full transition hover:bg-white hover:outline-2 hover:outline-blue-950 hover:text-primary-blue"
       >
         Comenzar Proyecto
       </a>
@@ -118,10 +118,12 @@ import LinkNav from "./LinkNav.astro";
 
       <!-- CONTACTO INFERIOR -->
 
-      <div class="mt-auto flex flex-col items-center gap-8">
-        <div class="text-center text-lg flex flex-col">
-          <span class="font-semibold text-primary-blue">Contactanos: </span>
-          <div class="flex gap-2">
+      <div class="mt-auto flex flex-col items-center gap-6">
+        <div class="text-center flex flex-col gap-2">
+          <span class="font-bold text-lg text-primary-blue">
+            Contactanos:{" "}
+          </span>
+          <div class="flex gap-2 text-[17px] sm:text-lg">
             <a href="tel:+541140297164" class="text-primary-blue font-semibold">
               +(011) 4029 7164
             </a>
@@ -134,9 +136,9 @@ import LinkNav from "./LinkNav.astro";
 
         <a
           href="#contacto"
-          class="w-3/4 max-w-48 py-3 px-5 bg-[#2C3E50] text-white text-center font-bold text-sm rounded-full"
+          class="bg-[#2C3E50] menuLink w-55 py-3 px-7 text-white text-center font-semibold text-lg rounded-full transition hover:bg-white hover:outline-2 hover:outline-blue-950 hover:text-primary-blue"
         >
-          Cotizar Ahora
+          Comenzar Proyecto
         </a>
       </div>
     </div>
